@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#08080f"/>
+<title>古文単語315</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:#08080f;min-height:100vh;font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;color:#e2e2ee}
+#app{max-width:480px;margin:0 auto;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;background:transparent}
+::-webkit-scrollbar{display:none}
+.page{background:#08080f;min-height:100vh;padding:20px 16px 48px;box-sizing:border-box}
+.screen{display:none}.screen.active{display:block}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ═══════════════════════════════════════════
+// 単語データ
+// ═══════════════════════════════════════════
+const VOCAB=[
+{id:1,word:"見る",meaning:"思う・（関係を結ぶ・面倒を見る）",cat:"動詞①"},
+{id:2,word:"見す",meaning:"結婚させる",cat:"動詞①"},
+{id:3,word:"見ゆ",meaning:"見える（思われる・見せる・結婚する）",cat:"動詞①"},
+{id:4,word:"かいまみる",meaning:"のぞき見る",cat:"動詞①"},
+{id:5,word:"よばふ",meaning:"呼び続ける（求婚する）",cat:"動詞①"},
+{id:6,word:"好く",meaning:"風流を好む",cat:"動詞①"},
+{id:7,word:"わたる",meaning:"通る（いらっしゃる・続ける・一面に）",cat:"動詞①"},
+{id:8,word:"ありく",meaning:"出歩く（まわる・続ける）",cat:"動詞①"},
+{id:9,word:"おこなふ",meaning:"仏道修行をする",cat:"動詞①"},
+{id:10,word:"なやむ",meaning:"病気になる",cat:"動詞①"},
+{id:11,word:"おこたる",meaning:"病気が治る",cat:"動詞①"},
+{id:12,word:"おくる",meaning:"先立たれる",cat:"動詞①"},
+{id:13,word:"ながむ",meaning:"もの思いに沈む（口ずさむ）",cat:"動詞①"},
+{id:14,word:"ときめく",meaning:"寵愛を受ける（栄える）",cat:"動詞①"},
+{id:15,word:"かしづく",meaning:"大切に育てる（大切に世話をする）",cat:"動詞①"},
+{id:16,word:"めづ",meaning:"感嘆する",cat:"動詞①"},
+{id:17,word:"おどろく",meaning:"目を覚ます（気づく）",cat:"動詞①"},
+{id:18,word:"こうず",meaning:"疲れる",cat:"動詞①"},
+{id:19,word:"おぼゆ",meaning:"思われる（思い出される・似る）",cat:"動詞①"},
+{id:20,word:"聞こゆ",meaning:"聞こえる（評判になる・分かる）",cat:"動詞①"},
+{id:21,word:"まもる（まぼる）",meaning:"見つめる",cat:"動詞①"},
+{id:22,word:"たのむ",meaning:"あてにする・あてにさせる",cat:"動詞①"},
+{id:23,word:"かづく",meaning:"かぶる・いただく・与える",cat:"動詞①"},
+{id:24,word:"ののしる",meaning:"大声で騒ぐ・評判になる・羽振りをきかす",cat:"動詞①"},
+{id:25,word:"やる",meaning:"送る",cat:"動詞①"},
+{id:26,word:"〜きれない",meaning:"耐えられない・〜しきれない",cat:"動詞①"},
+{id:27,word:"いらふ",meaning:"答える",cat:"動詞①"},
+{id:28,word:"にほふ",meaning:"美しく映える",cat:"動詞①"},
+{id:29,word:"あきらむ",meaning:"明らかにする",cat:"動詞①"},
+{id:30,word:"ねんず",meaning:"がまんする",cat:"動詞①"},
+{id:31,word:"まうく",meaning:"用意する",cat:"動詞①"},
+{id:32,word:"ゐる",meaning:"座る・〜ている",cat:"動詞①"},
+{id:33,word:"連れる",meaning:"伴う・連れる・添える",cat:"動詞①"},
+{id:34,word:"具す",meaning:"伴う・連れる・添える",cat:"動詞①"},
+{id:35,word:"経（ふ）",meaning:"たつ・通る",cat:"動詞①"},
+{id:36,word:"さる",meaning:"避ける・なる",cat:"動詞①"},
+{id:37,word:"ものす",meaning:"する・いらっしゃる",cat:"動詞①"},
+{id:38,word:"ならふ",meaning:"慣れる・なじむ",cat:"動詞①"},
+{id:39,word:"しのぶ",meaning:"がまんする・人目につかないようにする・思い出す",cat:"動詞①"},
+{id:40,word:"わぶ",meaning:"困る・嘆く",cat:"動詞①"},
+{id:41,word:"〜かねる",meaning:"〜しきれない",cat:"動詞①"},
+{id:42,word:"ためらふ",meaning:"気持ちを静める・ためらう",cat:"動詞②"},
+{id:43,word:"やすらふ",meaning:"ためらう・立ち止まる",cat:"動詞②"},
+{id:44,word:"かたらふ",meaning:"語り合う・親しく交際する",cat:"動詞②"},
+{id:45,word:"契る",meaning:"説得する・住む・通う",cat:"動詞②"},
+{id:46,word:"やむ",meaning:"終わる",cat:"動詞②"},
+{id:47,word:"うつろふ",meaning:"色あせる",cat:"動詞②"},
+{id:48,word:"見出だす",meaning:"外を見る",cat:"動詞②"},
+{id:49,word:"もてなす",meaning:"振る舞う・処理する・もてはやす",cat:"動詞②"},
+{id:50,word:"あつかふ",meaning:"面倒を見る",cat:"動詞②"},
+{id:51,word:"もてあます",meaning:"持て余す・扱いかねる",cat:"動詞②"},
+{id:52,word:"あくがる",meaning:"さまよう・浮かれ出る",cat:"動詞②"},
+{id:53,word:"あふ（逢ふ）",meaning:"結婚する",cat:"動詞②"},
+{id:54,word:"あふ（堪ふ）",meaning:"耐えられない（打消と呼応）",cat:"動詞②"},
+{id:55,word:"しおたる",meaning:"涙を流す",cat:"動詞②"},
+{id:56,word:"かきくらす",meaning:"空を暗くする・悲しみにくれる",cat:"動詞②"},
+{id:57,word:"まどふ",meaning:"迷う・さまよう",cat:"動詞②"},
+{id:58,word:"まどる",meaning:"うとうとする・まどろむ",cat:"動詞②"},
+{id:59,word:"たばかる",meaning:"工夫する・だます",cat:"動詞②"},
+{id:60,word:"すさぶ",meaning:"興じる・気の向くままする",cat:"動詞②"},
+{id:61,word:"すまふ",meaning:"抵抗する・断る",cat:"動詞②"},
+{id:62,word:"まねぶ",meaning:"まねる・伝える",cat:"動詞②"},
+{id:63,word:"ねぶ",meaning:"年をとる・大人びる",cat:"動詞②"},
+{id:64,word:"おきつ",meaning:"指図する・決めておく",cat:"動詞②"},
+{id:65,word:"うれふ",meaning:"訴える",cat:"動詞②"},
+{id:66,word:"むすぶ",meaning:"できる・すくう",cat:"動詞②"},
+{id:67,word:"とぶらふ",meaning:"訪ねる・見舞う・弔う",cat:"動詞②"},
+{id:68,word:"やつす",meaning:"質素にする・出家する",cat:"動詞②"},
+{id:69,word:"さはる",meaning:"差し支える・妨げられる",cat:"動詞②"},
+{id:70,word:"かしこまる",meaning:"恐縮する・恐縮して正座する",cat:"動詞②"},
+{id:71,word:"かこつ",meaning:"嘆く",cat:"動詞②"},
+{id:72,word:"わく",meaning:"理解する",cat:"動詞②"},
+{id:73,word:"をかし",meaning:"すばらしい・滑稽だ",cat:"形容詞①"},
+{id:74,word:"よろし",meaning:"悪くはない・普通だ",cat:"形容詞①"},
+{id:75,word:"ありがたし",meaning:"めったにない・すばらしい",cat:"形容詞①"},
+{id:76,word:"つきづきし",meaning:"似つかわしい",cat:"形容詞①"},
+{id:77,word:"なまめかし",meaning:"上品だ・若々しい",cat:"形容詞①"},
+{id:78,word:"めでたし",meaning:"すばらしい",cat:"形容詞①"},
+{id:79,word:"うるはし",meaning:"きちんとしている・美しい",cat:"形容詞①"},
+{id:80,word:"やむごとなし",meaning:"高貴だ・並々でない",cat:"形容詞①"},
+{id:81,word:"おとなし",meaning:"大人びている・思慮分別がある・主だっている",cat:"形容詞①"},
+{id:82,word:"ゆかし",meaning:"見たい・聞きたい・知りたい・心ひかれる",cat:"形容詞①"},
+{id:83,word:"なつかし",meaning:"親しみ深い",cat:"形容詞①"},
+{id:84,word:"はづかし",meaning:"立派だ",cat:"形容詞①"},
+{id:85,word:"こころにくし",meaning:"奥ゆかしい",cat:"形容詞①"},
+{id:86,word:"うつくし",meaning:"かわいい",cat:"形容詞①"},
+{id:87,word:"かなし",meaning:"いとしい",cat:"形容詞①"},
+{id:88,word:"らうたし",meaning:"かわいい",cat:"形容詞①"},
+{id:89,word:"めやすし",meaning:"感じがよい",cat:"形容詞①"},
+{id:90,word:"あやし",meaning:"不思議だ・身分が低い・粗末だ",cat:"形容詞①"},
+{id:91,word:"口惜し",meaning:"残念だ",cat:"形容詞①"},
+{id:92,word:"惜し",meaning:"惜しい",cat:"形容詞①"},
+{id:93,word:"むつかし",meaning:"うっとうしい・気味が悪い",cat:"形容詞①"},
+{id:94,word:"つれなし",meaning:"平然としている・冷淡だ",cat:"形容詞①"},
+{id:95,word:"なめし",meaning:"無礼だ",cat:"形容詞①"},
+{id:96,word:"おどろおどろし",meaning:"大げさだ・気味が悪い",cat:"形容詞①"},
+{id:97,word:"憂し",meaning:"つらい・いやだ",cat:"形容詞①"},
+{id:98,word:"びんなし",meaning:"不都合だ・気の毒だ",cat:"形容詞①"},
+{id:99,word:"いとほし",meaning:"気の毒だ",cat:"形容詞①"},
+{id:100,word:"いはけなし",meaning:"子どもっぽい",cat:"形容詞①"},
+{id:101,word:"さうざうし",meaning:"もの足りない",cat:"形容詞①"},
+{id:102,word:"すさまじ",meaning:"興ざめだ・殺風景だ",cat:"形容詞①"},
+{id:103,word:"つらし",meaning:"薄情だ",cat:"形容詞①"},
+{id:104,word:"ところせし",meaning:"窮屈だ・堂々と振る舞っている",cat:"形容詞①"},
+{id:105,word:"うしろめたし",meaning:"気がかりだ",cat:"形容詞①"},
+{id:106,word:"わりなし",meaning:"ひどい・どうしようもない・苦しい",cat:"形容詞①"},
+{id:107,word:"本意なし",meaning:"残念だ",cat:"形容詞①"},
+{id:108,word:"あさまし",meaning:"驚くほどだ・あきれるほどだ・情けない",cat:"形容詞①"},
+{id:109,word:"めざまし",meaning:"気にくわない・すばらしい",cat:"形容詞①"},
+{id:110,word:"いみじ",meaning:"すばらしい・ひどい・とても",cat:"形容詞①"},
+{id:111,word:"ゆゆし",meaning:"不吉だ・すばらしい・はなはだしく",cat:"形容詞①"},
+{id:112,word:"やさし",meaning:"優美だ・上品だ・殊勝だ",cat:"形容詞①"},
+{id:113,word:"しるし",meaning:"はっきりと分かる・〜のとおりに",cat:"形容詞②"},
+{id:114,word:"とし",meaning:"早い",cat:"形容詞②"},
+{id:115,word:"ゆくりなし",meaning:"突然だ",cat:"形容詞②"},
+{id:116,word:"おぼつかなし",meaning:"はっきりしない・気がかりだ・待ち遠しい",cat:"形容詞②"},
+{id:117,word:"心もとなし",meaning:"かすかだ・不安だ・じれったい",cat:"形容詞②"},
+{id:118,word:"あらまほし",meaning:"望ましい",cat:"形容詞②"},
+{id:119,word:"らうらうじ",meaning:"巧みだ・上品だ",cat:"形容詞②"},
+{id:120,word:"うるせし",meaning:"賢い・巧みだ",cat:"形容詞②"},
+{id:121,word:"はかばかし",meaning:"しっかりしている・はっきりしている",cat:"形容詞②"},
+{id:122,word:"をさをさし",meaning:"しっかりしている",cat:"形容詞②"},
+{id:123,word:"さうなし",meaning:"比べるものがない",cat:"形容詞②"},
+{id:124,word:"くまなき",meaning:"陰がない・なんでも知っている",cat:"形容詞②"},
+{id:125,word:"ずちなし",meaning:"どうしようもない",cat:"形容詞②"},
+{id:126,word:"さがなし",meaning:"意地が悪い・いたずらだ",cat:"形容詞②"},
+{id:127,word:"あいなし",meaning:"つまらない・なんとなく",cat:"形容詞②"},
+{id:128,word:"まさなし",meaning:"よくない",cat:"形容詞②"},
+{id:129,word:"はかなし",meaning:"頼りない・ちょっとしたことだ",cat:"形容詞②"},
+{id:130,word:"こころづきなし",meaning:"気にくわない",cat:"形容詞②"},
+{id:131,word:"あへなし",meaning:"落胆している・はかない",cat:"形容詞②"},
+{id:132,word:"おほけなし",meaning:"身のほど知らずだ",cat:"形容詞②"},
+{id:133,word:"よしなし",meaning:"つまらない・関係がない",cat:"形容詞②"},
+{id:134,word:"はしたなし",meaning:"中途半端だ・きまり悪い・そっけない・激しい",cat:"形容詞②"},
+{id:135,word:"しどけなし",meaning:"怠慢だ・気楽だ",cat:"形容詞②"},
+{id:136,word:"いぎたなし",meaning:"寝坊だ",cat:"形容詞②"},
+{id:137,word:"ひとわろし",meaning:"みっともない",cat:"形容詞②"},
+{id:138,word:"いぶせし",meaning:"うっとうしい・気がかりだ",cat:"形容詞②"},
+{id:139,word:"あたらし",meaning:"惜しい",cat:"形容詞②"},
+{id:140,word:"こちたし",meaning:"うるさい・大げさだ・はなはだしい",cat:"形容詞②"},
+{id:141,word:"ねたし",meaning:"くやしい",cat:"形容詞②"},
+{id:142,word:"けし",meaning:"異様だ",cat:"形容詞②"},
+{id:143,word:"わびし",meaning:"苦しい",cat:"形容詞②"},
+{id:144,word:"心苦し",meaning:"気の毒だ・気がかりだ",cat:"形容詞②"},
+{id:145,word:"まだし",meaning:"まだ早い",cat:"形容詞②"},
+{id:146,word:"賢し",meaning:"優れている・しっかりしている・こざかしい",cat:"形容詞②"},
+{id:147,word:"まばゆし",meaning:"まぶしい・美しい・恥ずかしい・見ていられない",cat:"形容詞②"},
+{id:148,word:"忝し",meaning:"おそれ多い・面目ない",cat:"形容詞②"},
+{id:149,word:"かしこし",meaning:"おそれ多い・優れている・都合がよい・はなはだしく",cat:"形容詞②"},
+{id:150,word:"しげし",meaning:"多い",cat:"形容詞②"},
+{id:151,word:"凄し",meaning:"気味が悪い・さびしい・すばらしい",cat:"形容詞②"},
+{id:152,word:"いたし",meaning:"すばらしい・ひどい・はなはだしく・それほど",cat:"形容詞②"},
+{id:153,word:"あはれなり",meaning:"しみじみと心に深く感じられる",cat:"形容動詞"},
+{id:154,word:"つれづれなり",meaning:"退屈である・ものさびしい",cat:"形容動詞"},
+{id:155,word:"すずろなり・そぞろなり",meaning:"なんということもない・思いがけない・むやみやたらだ",cat:"形容動詞"},
+{id:156,word:"まめなり・まめやかなり",meaning:"まじめである・実用的である",cat:"形容動詞"},
+{id:157,word:"あだなり",meaning:"はかない・浮気だ",cat:"形容動詞"},
+{id:158,word:"いたづらなり",meaning:"役に立たない・むなしい",cat:"形容動詞"},
+{id:159,word:"優なり",meaning:"優れている・優雅である",cat:"形容動詞"},
+{id:160,word:"あてなり",meaning:"高貴である・上品である",cat:"形容動詞"},
+{id:161,word:"あからさまなり",meaning:"ほんのちょっと",cat:"形容動詞"},
+{id:162,word:"みそかなり",meaning:"ひそかに",cat:"形容動詞"},
+{id:163,word:"おろかなり",meaning:"いい加減だ・並ひととおりだ・言葉では言い表せない",cat:"形容動詞"},
+{id:164,word:"をこなり",meaning:"愚かだ・ばかばかしい",cat:"形容動詞"},
+{id:165,word:"むげなり",meaning:"ひどい・ひどく",cat:"形容動詞"},
+{id:166,word:"なかなかなり",meaning:"中途半端だ・かえってしないほうがよい",cat:"形容動詞"},
+{id:167,word:"おぼろけなり",meaning:"並ひととおりだ・並ひととおりではない",cat:"形容動詞"},
+{id:168,word:"なのめなり",meaning:"並ひととおりだ・いい加減だ・並ひととおりではない",cat:"形容動詞"},
+{id:169,word:"清らなり・けうらなり",meaning:"清らかで美しい",cat:"形容動詞"},
+{id:170,word:"まほなり",meaning:"完全である",cat:"形容動詞"},
+{id:171,word:"顕なり",meaning:"まる見えである",cat:"形容動詞"},
+{id:172,word:"強ちなり",meaning:"強引だ・むやみに",cat:"形容動詞"},
+{id:173,word:"せちなり",meaning:"切実である・大切である",cat:"形容動詞"},
+{id:174,word:"頓なり",meaning:"急だ",cat:"形容動詞"},
+{id:175,word:"うちつけなり",meaning:"にわかだ・軽率だ",cat:"形容動詞"},
+{id:176,word:"更なり",meaning:"言うまでもない",cat:"形容動詞"},
+{id:177,word:"懇ろなり",meaning:"心を込めて丁寧だ・親密だ",cat:"形容動詞"},
+{id:178,word:"おいらかなり",meaning:"おっとりしている",cat:"形容動詞"},
+{id:179,word:"あやにくなり",meaning:"意地が悪い・あいにくだ",cat:"形容動詞"},
+{id:180,word:"手",meaning:"字・演奏法",cat:"名詞"},
+{id:181,word:"ふみ",meaning:"手紙・漢詩",cat:"名詞"},
+{id:182,word:"消息",meaning:"手紙・訪問の申し入れ",cat:"名詞"},
+{id:183,word:"あそび",meaning:"管弦の遊び",cat:"名詞"},
+{id:184,word:"うへ",meaning:"帝・奥様",cat:"名詞"},
+{id:185,word:"おほやけ",meaning:"朝廷・帝",cat:"名詞"},
+{id:186,word:"うち",meaning:"宮中・帝・御前・お側",cat:"名詞"},
+{id:187,word:"みゆき",meaning:"お出まし",cat:"名詞"},
+{id:188,word:"たより",meaning:"よりどころ・つて・よい機会",cat:"名詞"},
+{id:189,word:"物語",meaning:"世間話",cat:"名詞"},
+{id:190,word:"ためし",meaning:"先例",cat:"名詞"},
+{id:191,word:"いそぎ",meaning:"準備・用意・気配り",cat:"名詞"},
+{id:192,word:"かたち",meaning:"容貌",cat:"名詞"},
+{id:193,word:"かげ",meaning:"光・姿",cat:"名詞"},
+{id:194,word:"けしき",meaning:"様子・機嫌・意向",cat:"名詞"},
+{id:195,word:"こころざし",meaning:"愛情・お礼の贈り物",cat:"名詞"},
+{id:196,word:"ほい",meaning:"かねてからの願い",cat:"名詞"},
+{id:197,word:"こと（言）",meaning:"言葉・和歌",cat:"名詞"},
+{id:198,word:"わざ（業）",meaning:"こと・葬儀",cat:"名詞"},
+{id:199,word:"よろづ",meaning:"さまざま・何ごとにつけても",cat:"名詞"},
+{id:200,word:"ことわり",meaning:"道理",cat:"名詞"},
+{id:201,word:"ひがごと",meaning:"間違い",cat:"名詞"},
+{id:202,word:"そらごと",meaning:"嘘",cat:"名詞"},
+{id:203,word:"しるし（験）",meaning:"効き目・ご利益・きざし",cat:"名詞"},
+{id:204,word:"料",meaning:"ため・禄・ほうび",cat:"名詞"},
+{id:205,word:"としごろ",meaning:"長年",cat:"名詞"},
+{id:206,word:"つとめて",meaning:"早朝・翌朝",cat:"名詞"},
+{id:207,word:"世・世の中",meaning:"男女の仲・夫婦の仲",cat:"名詞"},
+{id:208,word:"覚え",meaning:"評判・寵愛",cat:"名詞"},
+{id:209,word:"ひま",meaning:"隙間・合間",cat:"名詞"},
+{id:210,word:"いとま",meaning:"暇・休むこと",cat:"名詞"},
+{id:211,word:"ざえ",meaning:"教養・才能",cat:"名詞"},
+{id:212,word:"喜び",meaning:"お礼",cat:"名詞"},
+{id:213,word:"心ばへ",meaning:"気だて・心づかい・趣",cat:"名詞"},
+{id:214,word:"心尽くし",meaning:"もの思いをすること",cat:"名詞"},
+{id:215,word:"そこ",meaning:"あなた・ここ・このわたし",cat:"名詞"},
+{id:216,word:"かれ",meaning:"あの人・それ・その人",cat:"名詞"},
+{id:217,word:"これ",meaning:"このわたし・あなた・向こう",cat:"名詞"},
+{id:218,word:"そなた",meaning:"あなた",cat:"名詞"},
+{id:219,word:"こなた",meaning:"このわたし",cat:"名詞"},
+{id:220,word:"そのかみ",meaning:"その当時",cat:"名詞"},
+{id:221,word:"せうと",meaning:"兄",cat:"名詞"},
+{id:222,word:"おとうと・おとと",meaning:"妹",cat:"名詞"},
+{id:223,word:"いも",meaning:"いとしいあなた",cat:"名詞"},
+{id:224,word:"つま",meaning:"夫",cat:"名詞"},
+{id:225,word:"はらから",meaning:"兄弟",cat:"名詞"},
+{id:226,word:"かたへ",meaning:"半分・傍ら・仲間",cat:"名詞"},
+{id:227,word:"ほど",meaning:"ころ・広さ・身分・様子",cat:"名詞"},
+{id:228,word:"限り",meaning:"限界・機会・臨終・すべて",cat:"名詞"},
+{id:229,word:"際",meaning:"身分",cat:"名詞"},
+{id:230,word:"ついで",meaning:"序列・機会",cat:"名詞"},
+{id:231,word:"沙汰",meaning:"評議・裁き・命令・噂",cat:"名詞"},
+{id:232,word:"とが",meaning:"欠点・罪",cat:"名詞"},
+{id:233,word:"け（気）",meaning:"ため",cat:"名詞"},
+{id:234,word:"由",meaning:"風情・由緒・手立て",cat:"名詞"},
+{id:235,word:"こと・様",meaning:"様子・理由・方法・〜ことには",cat:"名詞"},
+{id:236,word:"契り",meaning:"約束・宿縁",cat:"名詞"},
+{id:237,word:"ほだし",meaning:"障害となるもの",cat:"名詞"},
+{id:238,word:"文目",meaning:"道理",cat:"名詞"},
+{id:239,word:"うつつ",meaning:"現実・正気",cat:"名詞"},
+{id:240,word:"あるじ",meaning:"もてなし",cat:"名詞"},
+{id:241,word:"ふるさと",meaning:"なじみの土地・わが家・旧都",cat:"名詞"},
+{id:242,word:"いかで・いかでか",meaning:"どうして・なんとかして",cat:"副詞"},
+{id:243,word:"いかが・いかに",meaning:"どのように・どうして・どんなにか",cat:"副詞"},
+{id:244,word:"など・などか・などて",meaning:"どうして",cat:"副詞"},
+{id:245,word:"いつしか",meaning:"いつの間にか・早く",cat:"副詞"},
+{id:246,word:"おのづから",meaning:"たまたま・もしかして",cat:"副詞"},
+{id:247,word:"なほ",meaning:"依然としてやはり・なんといってもやはり・それでもやはり",cat:"副詞"},
+{id:248,word:"いとど",meaning:"ますます",cat:"副詞"},
+{id:249,word:"げに",meaning:"本当に",cat:"副詞"},
+{id:250,word:"かく",meaning:"このように",cat:"副詞"},
+{id:251,word:"さ",meaning:"そのように",cat:"副詞"},
+{id:252,word:"しか",meaning:"そのように",cat:"副詞"},
+{id:253,word:"と",meaning:"あのように",cat:"副詞"},
+{id:254,word:"やがて",meaning:"そのまま・すぐに",cat:"副詞"},
+{id:255,word:"すなはち",meaning:"すぐに",cat:"副詞"},
+{id:256,word:"やうやう",meaning:"しだいに",cat:"副詞"},
+{id:257,word:"やをら・やはら",meaning:"そっと",cat:"副詞"},
+{id:258,word:"なかなかに",meaning:"なまじ・かえって",cat:"副詞"},
+{id:259,word:"さすがに",meaning:"そうはいってもやはり・なんといってもやはり",cat:"副詞"},
+{id:260,word:"かたみに",meaning:"互いに",cat:"副詞"},
+{id:261,word:"うたて",meaning:"いやな感じに・異様に怪しく",cat:"副詞"},
+{id:262,word:"なべて",meaning:"一般に・並ひととおり",cat:"副詞"},
+{id:263,word:"わざと",meaning:"わざわざ・特に・正式な",cat:"副詞"},
+{id:264,word:"あまた",meaning:"たくさん",cat:"副詞"},
+{id:265,word:"ここら・そこら",meaning:"たくさん・たいそう",cat:"副詞"},
+{id:266,word:"え〜（打消）",meaning:"〜ことができない",cat:"副詞"},
+{id:267,word:"な〜そ",meaning:"〜てはならない",cat:"副詞"},
+{id:268,word:"おほかた",meaning:"まったく・だいたい",cat:"副詞"},
+{id:269,word:"さらに（否定）",meaning:"まったく（〜ない）",cat:"副詞"},
+{id:270,word:"世に",meaning:"まったく・実に",cat:"副詞"},
+{id:271,word:"たえて",meaning:"まったく",cat:"副詞"},
+{id:272,word:"つゆ",meaning:"少しも",cat:"副詞"},
+{id:273,word:"ゆめ・ゆめゆめ",meaning:"決して",cat:"副詞"},
+{id:274,word:"つやつや",meaning:"まったく",cat:"副詞"},
+{id:275,word:"をさをさ",meaning:"ほとんど",cat:"副詞"},
+{id:276,word:"よも",meaning:"まさか",cat:"副詞"},
+{id:277,word:"あなかしこ",meaning:"決して",cat:"副詞"},
+{id:278,word:"さて",meaning:"そのまま・そのほか",cat:"副詞"},
+{id:279,word:"さながら",meaning:"そのまま・すべて",cat:"副詞"},
+{id:280,word:"今（いま）",meaning:"すぐに",cat:"副詞"},
+{id:281,word:"さらに（強調）",meaning:"せめて・強いて・ひどく",cat:"副詞"},
+{id:282,word:"むべ・うべ",meaning:"なるほど",cat:"副詞"},
+{id:283,word:"かつ",meaning:"一方では・すぐに",cat:"副詞"},
+{id:284,word:"ひねもす",meaning:"一日中",cat:"副詞"},
+{id:285,word:"かまへて",meaning:"決して・なんとかして",cat:"副詞"},
+{id:286,word:"あへて",meaning:"まったく",cat:"副詞"},
+{id:287,word:"かけて",meaning:"まったく・決して",cat:"副詞"},
+{id:288,word:"定めて",meaning:"きっと",cat:"副詞"},
+{id:289,word:"のたまふ",meaning:"おっしゃる",cat:"敬語"},
+{id:290,word:"おほす",meaning:"おっしゃる・命令なさる",cat:"敬語"},
+{id:291,word:"聞こゆ・聞こえさす",meaning:"申し上げる・〜申し上げる",cat:"敬語"},
+{id:292,word:"申す",meaning:"申し上げる・〜申し上げる",cat:"敬語"},
+{id:293,word:"奏す",meaning:"（天皇に）申し上げる",cat:"敬語"},
+{id:294,word:"啓す",meaning:"（皇后・東宮に）申し上げる",cat:"敬語"},
+{id:295,word:"承る",meaning:"お受けする・お聞きする",cat:"敬語"},
+{id:296,word:"給ふ",meaning:"お与えになる・下さる・〜なさる・〜ます",cat:"敬語"},
+{id:297,word:"たまはす",meaning:"お与えになる",cat:"敬語"},
+{id:298,word:"たまはる",meaning:"いただく・お与えになる",cat:"敬語"},
+{id:299,word:"召す",meaning:"お呼びになる・お取り寄せになる・お召しになる・お乗りになる",cat:"敬語"},
+{id:300,word:"思す・思し召す",meaning:"お思いになる",cat:"敬語"},
+{id:301,word:"大殿籠る",meaning:"おやすみになる",cat:"敬語"},
+{id:302,word:"候ふ",meaning:"お仕え申し上げる・あります・〜ます",cat:"敬語"},
+{id:303,word:"侍り",meaning:"お仕え申し上げる・あります・〜ます",cat:"敬語"},
+{id:304,word:"奉る",meaning:"差し上げる・〜申し上げる・お召しになる・召し上がる・お乗りになる",cat:"敬語"},
+{id:305,word:"参らす",meaning:"差し上げる・〜申し上げる",cat:"敬語"},
+{id:306,word:"まゐる・まうづ",meaning:"参上する・差し上げる・召し上がる",cat:"敬語"},
+{id:307,word:"まかる・まかづ",meaning:"退出する・出かけます",cat:"敬語"},
+{id:308,word:"遣はす",meaning:"おやりになる",cat:"敬語"},
+{id:309,word:"仕まつる",meaning:"お仕え申し上げる・し申し上げる",cat:"敬語"},
+{id:310,word:"聞こし召す",meaning:"お聞きになる・召し上がる",cat:"敬語"},
+{id:311,word:"しろしめす",meaning:"知っていらっしゃる・お治めになる",cat:"敬語"},
+{id:312,word:"おはす・おはします",meaning:"いらっしゃる・〜いらっしゃる",cat:"敬語"},
+{id:313,word:"いますかり",meaning:"いらっしゃる・〜いらっしゃる",cat:"敬語"},
+{id:314,word:"御覧ず",meaning:"御覧になる",cat:"敬語"},
+{id:315,word:"つつむ",meaning:"遠慮する",cat:"動詞②"},
+];
+
+const CATS=["動詞①","動詞②","形容詞①","形容詞②","形容動詞","名詞","副詞","敬語"];
+const TOTAL=VOCAB.length;
+const SK="kobun_v3",SSK="kobun_sess_v3";
+const STL=["未学習","学習中","習得済み","苦手"];
+const STC=["#8888a0","#b0abff","#34d399","#f87171"];
+const C={
+  bg:"#08080f",card:"#111118",card2:"#18181f",border:"#252530",
+  accent:"#6c63f7",accentBg:"#18163a",accentText:"#b0abff",
+  green:"#34d399",greenBg:"#052e1a",red:"#f87171",redBg:"#280d0d",
+  yellow:"#fbbf24",text:"#e2e2ee",sub:"#8888a0",muted:"#4a4a60"
+};
+
+// ─── ストレージ ───
+function loadProg(){try{const r=localStorage.getItem(SK);return r?JSON.parse(r):{}}catch{return{}}}
+function saveProg(p){try{localStorage.setItem(SK,JSON.stringify(p))}catch{}}
+function loadSess(){try{const r=localStorage.getItem(SSK);return r?JSON.parse(r):[]}catch{return[]}}
+function saveSess(s){try{localStorage.setItem(SSK,JSON.stringify(s.slice(-10)))}catch{}}
+function getWD(prog,id){return prog[id]||{correct:0,wrong:0,streak:0,status:0}}
+function updateWD(prog,id,ok){
+  const d=getWD(prog,id),ns=ok?d.streak+1:0;
+  const stat=!ok?3:ns>=2?2:d.status===3?3:1;
+  return{...prog,[id]:{correct:d.correct+(ok?1:0),wrong:d.wrong+(ok?0:1),streak:ns,status:stat}};
+}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function buildChoices(correct,all,sameCat){
+  const pool=[...shuffle(sameCat.filter(w=>w.id!==correct.id)),...shuffle(all.filter(w=>w.id!==correct.id&&!sameCat.find(s=>s.id===w.id)))];
+  return shuffle([correct.meaning,...pool.slice(0,3).map(w=>w.meaning)]);
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+// ─── アプリ状態 ───
+let prog=loadProg(),sess=loadSess();
+let questions=[],qIdx=0,selected=null,answers=[],curProg={},testCfg=null;
+let settingCats=[],settingCount=10,settingMode="all";
+let listFilterCat="すべて",listFilterStat="すべて";
+
+// ─── レンダリングエンジン ───
+function render(html){document.getElementById("app").innerHTML=html;bindEvents()}
+
+function css(obj){return Object.entries(obj).map(([k,v])=>`${k.replace(/([A-Z])/g,m=>'-'+m.toLowerCase())}:${v}`).join(";")}
+
+// ─── スタイルヘルパー ───
+const pageStyle=css({background:C.bg,minHeight:"100vh",padding:"20px 16px 48px",boxSizing:"border-box"});
+const cardStyle=css({background:C.card,border:`1px solid ${C.border}`,borderRadius:"14px",padding:"12px 16px"});
+
+// ─── 統計計算 ───
+function calcStats(){
+  const s=VOCAB.reduce((a,v)=>{const st=getWD(prog,v.id).status;a[st]=(a[st]||0)+1;return a},{});
+  const mastered=s[2]||0,weak=s[3]||0,learning=s[1]||0;
+  return{mastered,weak,learning,unlearned:TOTAL-mastered-weak-learning,pct:Math.round(mastered/TOTAL*100)};
+}
+
+// ─── 画面: ダッシュボード ───
+function renderDash(){
+  const{mastered,weak,learning,unlearned,pct}=calcStats();
+  const ring=Math.round(pct*2.827);
+  const recentSess=sess.slice(-3).reverse().map(s=>{
+    const r=s.score/s.total,col=r>=.8?C.green:r>=.5?C.yellow:C.red;
+    return`<div style="${css({display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 0",borderBottom:`1px solid ${C.card2}`})}">
+      <div><div style="font-size:13px;color:${C.text}">${esc(s.date)}</div>
+      <div style="font-size:11px;color:${C.muted};margin-top:2px">${s.cats&&s.cats.length?esc(s.cats.join("・")):"全範囲"}</div></div>
+      <div style="font-size:22px;font-weight:800;color:${col}">${s.score}<span style="font-size:12px;color:${C.muted};font-weight:400">/${s.total}</span></div>
+    </div>`;
+  }).join("");
+
+  render(`<div style="${pageStyle}">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px">
+      <div>
+        <div style="font-size:11px;color:${C.muted};letter-spacing:.14em;margin-bottom:5px">KOBUN MASTER</div>
+        <div style="font-size:27px;font-weight:800;color:${C.text};letter-spacing:-.5px">古文単語 315</div>
+      </div>
+      <div style="text-align:center">
+        <svg width="72" height="72" viewBox="0 0 72 72">
+          <circle cx="36" cy="36" r="30" fill="none" stroke="${C.card2}" stroke-width="6"/>
+          <circle cx="36" cy="36" r="30" fill="none" stroke="${C.accent}" stroke-width="6"
+            stroke-dasharray="${ring} 283" stroke-linecap="round" transform="rotate(-90 36 36)"/>
+          <text x="36" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="${C.text}">${pct}%</text>
+        </svg>
+        <div style="font-size:10px;color:${C.muted};margin-top:1px">制覇率</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+      ${[["未学習",unlearned,C.sub],["学習中",learning,C.accentText],["習得済み",mastered,C.green],["苦手",weak,C.red]].map(([l,n,color])=>`
+        <div style="${css({background:C.card,border:`1px solid ${C.border}`,borderRadius:"16px",padding:"14px 16px"})}">
+          <div style="font-size:11px;color:${C.muted};margin-bottom:6px;font-weight:600">${l}</div>
+          <div style="font-size:30px;font-weight:800;color:${color};line-height:1">${n}<span style="font-size:13px;font-weight:400;color:${C.muted};margin-left:3px">語</span></div>
+        </div>`).join("")}
+    </div>
+
+    <button data-action="go-settings" style="${css({width:"100%",padding:"17px 0",borderRadius:"16px",border:"none",background:C.accent,color:"#fff",fontSize:"16px",fontWeight:"800",letterSpacing:".5px",marginBottom:"10px",cursor:"pointer"})}">テストを始める →</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px">
+      <button data-action="go-weak" style="${css({padding:"13px 0",borderRadius:"14px",background:C.redBg,border:`1px solid ${C.red}44`,color:C.red,fontSize:"14px",fontWeight:"600",cursor:"pointer"})}">苦手一覧</button>
+      <button data-action="go-list" style="${css({padding:"13px 0",borderRadius:"14px",background:C.card,border:`1px solid ${C.border}`,color:C.sub,fontSize:"14px",fontWeight:"600",cursor:"pointer"})}">全単語</button>
+    </div>
+
+    ${sess.length?`<div style="font-size:11px;color:${C.muted};letter-spacing:.1em;margin-bottom:12px">最近のテスト</div>${recentSess}`:""}
+  </div>`);
+}
+
+// ─── 画面: テスト設定 ───
+function renderSettings(){
+  const allSel=settingCats.length===0;
+  let pool=VOCAB;
+  if(settingCats.length>0)pool=pool.filter(v=>settingCats.includes(v.cat));
+  if(settingMode==="weak")pool=pool.filter(v=>getWD(prog,v.id).status===3);
+  if(settingMode==="unlearned")pool=pool.filter(v=>getWD(prog,v.id).status===0);
+  const avail=pool.length,actual=Math.min(settingCount,avail);
+
+  const catBtns=[`<button data-action="toggle-cat" data-cat="__all__" style="${css({width:"100%",padding:"12px 14px",borderRadius:"12px",background:allSel?C.accentBg:C.card,border:`1.5px solid ${allSel?C.accent:C.border}`,color:allSel?C.accentText:C.sub,fontSize:"14px",fontWeight:allSel?700:400,textAlign:"left",display:"flex",alignItems:"center",gap:"10px",marginBottom:"8px",cursor:"pointer"})}">
+    <span style="${css({width:"18px",height:"18px",borderRadius:"5px",background:allSel?C.accent:"transparent",border:`1.5px solid ${allSel?C.accent:C.border}`,display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:"11px",color:"#fff",flexShrink:"0"})}">${allSel?"✓":""}</span>
+    <span style="flex:1">全範囲から出題</span><span style="font-size:12px;color:${C.muted}">${TOTAL}語</span>
+  </button>`,
+  `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${CATS.map(cat=>{
+    const on=settingCats.includes(cat),n=VOCAB.filter(v=>v.cat===cat).length;
+    return`<button data-action="toggle-cat" data-cat="${esc(cat)}" style="${css({padding:"10px 12px",borderRadius:"12px",background:on?C.accentBg:C.card,border:`1.5px solid ${on?C.accent:C.border}`,color:on?C.accentText:C.sub,fontSize:"13px",textAlign:"left",display:"flex",alignItems:"center",gap:"8px",fontWeight:on?700:400,cursor:"pointer"})}">
+      <span style="${css({width:"14px",height:"14px",borderRadius:"3px",background:on?C.accent:"transparent",border:`1.5px solid ${on?C.accent:C.border}`,display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:"9px",color:"#fff",flexShrink:"0"})}">${on?"✓":""}</span>
+      <span style="flex:1">${esc(cat)}</span><span style="font-size:10px;color:${C.muted}">${n}</span>
+    </button>`;
+  }).join("")}</div>`].join("");
+
+  const modeBtns=[["all","すべての語から"],["weak","苦手のみ"],["unlearned","未学習のみ"]].map(([v,l])=>{
+    const on=settingMode===v;
+    return`<button data-action="set-mode" data-mode="${v}" style="${css({width:"100%",padding:"12px 16px",borderRadius:"12px",background:on?C.accentBg:C.card,border:`1.5px solid ${on?C.accent:C.border}`,color:on?C.accentText:C.sub,fontSize:"14px",textAlign:"left",display:"flex",alignItems:"center",gap:"12px",fontWeight:on?700:400,marginBottom:"8px",cursor:"pointer"})}">
+      <span style="${css({width:"16px",height:"16px",borderRadius:"50%",background:on?C.accent:"transparent",border:`1.5px solid ${on?C.accent:C.border}`,flexShrink:"0"})}"></span>${esc(l)}
+    </button>`;
+  }).join("");
+
+  const cntBtns=[10,30,50].map(n=>{
+    const on=settingCount===n;
+    return`<button data-action="set-count" data-count="${n}" style="${css({flex:"1",padding:"14px 0",borderRadius:"14px",background:on?C.accentBg:C.card,border:`1.5px solid ${on?C.accent:C.border}`,color:on?C.accentText:C.sub,fontSize:"18px",fontWeight:on?800:400,cursor:"pointer"})}">${n}</button>`;
+  }).join("");
+
+  const summary=`<div style="${css({background:C.card,border:`1px solid ${C.border}`,borderRadius:"14px",padding:"14px 16px",marginBottom:"20px"})}">
+    <span style="color:${C.sub};font-size:13px">
+      ${allSel?"全範囲":esc(settingCats.join("・"))}から <strong style="color:${C.text}">${avail}語</strong>が対象
+      ${avail>0?` → <strong style="color:${C.accentText}">${actual}問</strong>出題${actual<settingCount?`<span style="color:${C.yellow}"> (上限調整)</span>`:""}` :`<span style="color:${C.red}"> ※対象語なし</span>`}
+    </span>
+  </div>`;
+
+  render(`<div style="${pageStyle}">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px">
+      <button data-action="go-dash" style="${css({background:C.card,border:`1px solid ${C.border}`,color:C.sub,fontSize:"14px",borderRadius:"10px",padding:"6px 12px",cursor:"pointer"})}">‹ 戻る</button>
+      <span style="font-size:17px;font-weight:700;color:${C.text}">テスト設定</span>
+    </div>
+    <div style="font-size:11px;color:${C.muted};letter-spacing:.1em;margin-bottom:10px">出題カテゴリ</div>
+    ${catBtns}
+    <div style="font-size:11px;color:${C.muted};letter-spacing:.1em;margin-bottom:10px;margin-top:24px">出題モード</div>
+    ${modeBtns}
+    <div style="font-size:11px;color:${C.muted};letter-spacing:.1em;margin-bottom:10px;margin-top:24px">問題数</div>
+    <div style="display:flex;gap:10px;margin-bottom:24px">${cntBtns}</div>
+    ${summary}
+    <button data-action="start-test" style="${css({width:"100%",padding:"17px 0",borderRadius:"16px",border:"none",background:avail>0?C.accent:C.card2,color:avail>0?"#fff":C.muted,fontSize:"16px",fontWeight:"800",letterSpacing:".5px",cursor:avail>0?"pointer":"default"})}"${avail===0?' disabled':""}>テスト開始 →</button>
+  </div>`);
+}
+
+// ─── 画面: テスト中 ───
+function renderTest(){
+  if(!questions[qIdx]){renderResult();return}
+  const q=questions[qIdx];
+  const pct=(qIdx/questions.length)*100;
+  const choices=buildChoices(q,VOCAB,VOCAB.filter(v=>v.cat===q.cat));
+  // choicesをセッション内で保持
+  if(!window._choices||window._qIdx!==qIdx){window._choices=choices;window._qIdx=qIdx}
+  const labels=["A","B","C","D"];
+
+  const choiceBtns=window._choices.map((c,i)=>{
+    let bg=C.card,border=C.border,color=C.text,lbg=C.card2,lcol=C.muted;
+    if(selected!==null){
+      const isCorrect=c===q.meaning,isSel=selected===c;
+      if(isCorrect){bg=C.greenBg;border=C.green;color=C.green;lbg=C.green;lcol="#fff"}
+      else if(isSel){bg=C.redBg;border=C.red;color=C.red;lbg=C.red;lcol="#fff"}
+      else{color=C.muted;border=C.card2}
+    }
+    return`<button data-action="answer" data-choice="${esc(c)}" style="${css({background:bg,border:`1.5px solid ${border}`,borderRadius:"14px",padding:"14px 16px",fontSize:"14px",color,textAlign:"left",transition:"all .18s",lineHeight:"1.5",display:"flex",alignItems:"center",gap:"12px",cursor:selected?"default":"pointer",fontWeight:(selected&&c===q.meaning)?700:400})}">
+      <span style="${css({width:"26px",height:"26px",borderRadius:"8px",background:lbg,display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:"11px",fontWeight:"700",color:lcol,flexShrink:"0"})}">${labels[i]}</span>
+      <span>${esc(c)}</span>
+    </button>`;
+  }).join("");
+
+  render(`<div style="${css({background:C.bg,minHeight:"100vh",display:"flex",flexDirection:"column",padding:"18px 16px 32px",boxSizing:"border-box"})}">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+      <button data-action="exit-test" style="background:transparent;border:none;color:${C.muted};font-size:13px;cursor:pointer;padding:0;flex-shrink:0">中断</button>
+      <div style="${css({flex:"1",background:C.card2,borderRadius:"4px",height:"4px",overflow:"hidden"})}">
+        <div style="${css({width:pct+"%",height:"100%",background:C.accent,borderRadius:"4px",transition:"width .4s"})}"></div>
+      </div>
+      <div style="font-size:13px;color:${C.muted};flex-shrink:0">${qIdx+1}/${questions.length}</div>
+    </div>
+    <div style="text-align:center;margin:12px 0">
+      <span style="${css({fontSize:"11px",fontWeight:"600",padding:"3px 12px",borderRadius:"20px",background:C.accentBg,color:C.accentText,letterSpacing:".05em"})}">${esc(q.cat)}</span>
+    </div>
+    <div style="${css({flex:"1",display:"flex",alignItems:"center",justifyContent:"center",minHeight:"140px"})}">
+      <div style="font-size:46px;font-weight:800;color:${C.text};letter-spacing:3px;text-align:center;line-height:1.2">${esc(q.word)}</div>
+    </div>
+    <div style="font-size:13px;color:${C.muted};text-align:center;margin-bottom:20px">現代語訳はどれ？</div>
+    <div style="display:flex;flex-direction:column;gap:10px">${choiceBtns}</div>
+  </div>`);
+}
+
+// ─── 画面: 結果 ───
+function renderResult(){
+  const correct=answers.filter(a=>a.correct).length;
+  const total=questions.length||0;
+  const pct=total>0?Math.round(correct/total*100):0;
+  const wrong=answers.filter(a=>!a.correct);
+  const col=pct>=80?C.green:pct>=50?C.yellow:C.red;
+
+  const wrongCards=wrong.map(a=>`
+    <div style="${css({background:C.card,border:`1px solid ${C.border}`,borderRadius:"14px",padding:"13px 16px",borderLeft:`3px solid ${C.red}`,marginBottom:"8px"})}">
+      <div style="font-size:16px;font-weight:800;color:${C.text};margin-bottom:6px">${esc(a.word)}</div>
+      <div style="font-size:12px;color:${C.red};margin-bottom:3px">✗ ${esc(a.chosen)}</div>
+      <div style="font-size:12px;color:${C.green}">✓ ${esc(a.rightAnswer)}</div>
+    </div>`).join("");
+
+  render(`<div style="${pageStyle}">
+    <div style="text-align:center;margin-bottom:32px">
+      <div style="font-size:11px;color:${C.muted};letter-spacing:.1em;margin-bottom:10px">テスト結果</div>
+      <div style="font-size:76px;font-weight:900;color:${col};letter-spacing:-3px;line-height:1">${pct}<span style="font-size:28px;font-weight:400">%</span></div>
+      <div style="font-size:15px;color:${C.sub};margin-top:8px">${correct} / ${total} 問正解</div>
+    </div>
+    ${wrong.length>0?`
+      <div style="font-size:11px;color:${C.muted};letter-spacing:.1em;margin-bottom:12px">間違えた問題（${wrong.length}問）</div>
+      ${wrongCards}
+      <button data-action="retest" style="${css({width:"100%",padding:"15px 0",borderRadius:"14px",background:C.redBg,border:`1.5px solid ${C.red}`,color:C.red,fontSize:"14px",fontWeight:"700",marginBottom:"10px",marginTop:"4px",cursor:"pointer"})}">間違えた ${wrong.length} 問を再テスト</button>
+    `:`<div style="text-align:center;padding:28px 0;color:${C.green};font-size:16px;font-weight:700">全問正解！完璧です</div>`}
+    <button data-action="go-dash" style="${css({width:"100%",padding:"15px 0",borderRadius:"14px",background:C.card,border:`1px solid ${C.border}`,color:C.sub,fontSize:"14px",cursor:"pointer"})}">ホームへ</button>
+  </div>`);
+}
+
+// ─── 画面: 苦手一覧 ───
+function renderWeak(){
+  const ww=VOCAB.filter(v=>getWD(prog,v.id).status===3);
+  const cards=ww.map(v=>{
+    const d=getWD(prog,v.id);
+    return`<div style="${css({background:C.card,border:`1px solid ${C.border}`,borderRadius:"14px",padding:"12px 16px",display:"flex",gap:"12px",alignItems:"center",borderLeft:`3px solid ${C.red}`,marginBottom:"8px"})}">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:15px;font-weight:700;color:${C.text}">${esc(v.word)}</div>
+        <div style="font-size:11px;color:${C.muted};margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.meaning)}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:11px;color:${C.red};font-weight:600">✗ ${d.wrong}回</div>
+        <div style="font-size:10px;color:${C.muted};margin-top:2px">${esc(v.cat)}</div>
+      </div>
+    </div>`;
+  }).join("");
+
+  render(`<div style="${pageStyle}">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px">
+      <button data-action="go-dash" style="${css({background:C.card,border:`1px solid ${C.border}`,color:C.sub,fontSize:"14px",borderRadius:"10px",padding:"6px 12px",cursor:"pointer"})}">‹ 戻る</button>
+      <span style="font-size:17px;font-weight:700;color:${C.text}">苦手一覧</span>
+    </div>
+    ${ww.length===0
+      ?`<div style="text-align:center;padding:56px 0;color:${C.green};font-size:16px;font-weight:700">苦手な語はありません！</div>`
+      :`<div style="font-size:13px;color:${C.sub};margin-bottom:14px">${ww.length} 語</div>
+        <button data-action="start-weak-all" style="${css({width:"100%",padding:"15px 0",borderRadius:"14px",background:C.redBg,border:`1.5px solid ${C.red}`,color:C.red,fontSize:"14px",fontWeight:"700",marginBottom:"18px",cursor:"pointer"})}">苦手 ${ww.length} 語をまとめてテスト</button>
+        ${cards}`
+    }
+  </div>`);
+}
+
+// ─── 画面: 全単語一覧 ───
+function renderList(){
+  let words=VOCAB;
+  if(listFilterCat!=="すべて")words=words.filter(v=>v.cat===listFilterCat);
+  if(listFilterStat!=="すべて"){const si=STL.indexOf(listFilterStat);words=words.filter(v=>getWD(prog,v.id).status===si)}
+
+  const catFilters=["すべて",...CATS].map(c=>{
+    const on=listFilterCat===c;
+    return`<button data-action="list-cat" data-cat="${esc(c)}" style="${css({padding:"6px 13px",borderRadius:"20px",background:on?C.accentBg:C.card,border:`1.5px solid ${on?C.accent:C.border}`,color:on?C.accentText:C.muted,fontSize:"12px",flexShrink:"0",fontWeight:on?700:400,whiteSpace:"nowrap",cursor:"pointer"})}">${esc(c)}</button>`;
+  }).join("");
+
+  const statFilters=["すべて",...STL].map((s,i)=>{
+    const on=listFilterStat===s,col=i===0?C.sub:STC[i-1];
+    return`<button data-action="list-stat" data-stat="${esc(s)}" style="${css({flex:"1",padding:"6px 0",borderRadius:"10px",background:on?C.card2:"transparent",border:`1.5px solid ${on?col:C.border}`,color:on?col:C.muted,fontSize:"10px",fontWeight:on?700:400,whiteSpace:"nowrap",cursor:"pointer"})}">${esc(s)}</button>`;
+  }).join("");
+
+  const wordCards=words.map(v=>{
+    const d=getWD(prog,v.id),sc=STC[d.status];
+    return`<div style="${css({background:C.card,border:`1px solid ${C.border}`,borderRadius:"12px",padding:"10px 14px",display:"flex",gap:"12px",alignItems:"center",borderLeft:`3px solid ${sc}`,marginBottom:"6px"})}">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:14px;font-weight:700;color:${C.text}">${esc(v.word)}</div>
+        <div style="font-size:11px;color:${C.muted};margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.meaning)}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:11px;color:${sc};font-weight:600">${STL[d.status]}</div>
+        <div style="font-size:10px;color:${C.muted};margin-top:2px">${esc(v.cat)}</div>
+      </div>
+    </div>`;
+  }).join("");
+
+  render(`<div style="${pageStyle}">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:28px">
+      <button data-action="go-dash" style="${css({background:C.card,border:`1px solid ${C.border}`,color:C.sub,fontSize:"14px",borderRadius:"10px",padding:"6px 12px",cursor:"pointer"})}">‹ 戻る</button>
+      <span style="font-size:17px;font-weight:700;color:${C.text}">全単語一覧</span>
+    </div>
+    <div style="overflow-x:auto;display:flex;gap:6px;padding-bottom:10px;margin-bottom:10px">${catFilters}</div>
+    <div style="display:flex;gap:6px;margin-bottom:16px">${statFilters}</div>
+    <div style="font-size:12px;color:${C.muted};margin-bottom:10px">${words.length} 語</div>
+    ${wordCards}
+  </div>`);
+}
+
+// ─── イベントバインディング ───
+function bindEvents(){
+  document.querySelectorAll("[data-action]").forEach(el=>{
+    el.addEventListener("click",handleAction);
+  });
+}
+
+function handleAction(e){
+  const action=e.currentTarget.dataset.action;
+  if(action==="go-dash"){renderDash()}
+  else if(action==="go-settings"){renderSettings()}
+  else if(action==="go-weak"){renderWeak()}
+  else if(action==="go-list"){listFilterCat="すべて";listFilterStat="すべて";renderList()}
+  else if(action==="toggle-cat"){
+    const cat=e.currentTarget.dataset.cat;
+    if(cat==="__all__"){settingCats=[]}
+    else{settingCats=settingCats.includes(cat)?settingCats.filter(c=>c!==cat):[...settingCats,cat]}
+    renderSettings();
+  }
+  else if(action==="set-mode"){settingMode=e.currentTarget.dataset.mode;renderSettings()}
+  else if(action==="set-count"){settingCount=Number(e.currentTarget.dataset.count);renderSettings()}
+  else if(action==="start-test"){
+    let pool=VOCAB;
+    if(settingCats.length>0)pool=pool.filter(v=>settingCats.includes(v.cat));
+    if(settingMode==="weak")pool=pool.filter(v=>getWD(prog,v.id).status===3);
+    if(settingMode==="unlearned")pool=pool.filter(v=>getWD(prog,v.id).status===0);
+    if(!pool.length)return;
+    questions=shuffle(pool).slice(0,Math.min(settingCount,pool.length));
+    qIdx=0;selected=null;answers=[];curProg={...prog};
+    window._choices=null;
+    renderTest();
+  }
+  else if(action==="answer"){
+    if(selected!==null)return;
+    const choice=e.currentTarget.dataset.choice;
+    selected=choice;
+    const q=questions[qIdx];
+    const ok=choice===q.meaning;
+    curProg=updateWD(curProg,q.id,ok);
+    answers=[...answers,{id:q.id,word:q.word,correct:ok,chosen:choice,rightAnswer:q.meaning}];
+    renderTest();
+    setTimeout(()=>{
+      if(qIdx+1>=questions.length){
+        prog=curProg;saveProg(prog);
+        const correctCnt=answers.filter(a=>a.correct).length;
+        sess=[...sess,{date:new Date().toLocaleString("ja-JP"),score:correctCnt,total:questions.length,cats:settingCats.slice()}];
+        saveSess(sess);
+        renderResult();
+      }else{qIdx++;selected=null;window._choices=null;renderTest()}
+    },850);
+  }
+  else if(action==="exit-test"){
+    prog=curProg;saveProg(prog);renderResult();
+  }
+  else if(action==="retest"){
+    const wrongIds=answers.filter(a=>!a.correct).map(a=>a.id);
+    questions=shuffle(VOCAB.filter(v=>wrongIds.includes(v.id)));
+    qIdx=0;selected=null;answers=[];curProg={...prog};window._choices=null;
+    renderTest();
+  }
+  else if(action==="start-weak-all"){
+    const ww=VOCAB.filter(v=>getWD(prog,v.id).status===3);
+    questions=shuffle(ww);
+    qIdx=0;selected=null;answers=[];curProg={...prog};window._choices=null;
+    renderTest();
+  }
+  else if(action==="list-cat"){listFilterCat=e.currentTarget.dataset.cat;renderList()}
+  else if(action==="list-stat"){listFilterStat=e.currentTarget.dataset.stat;renderList()}
+}
+
+// ─── 起動 ───
+renderDash();
+</script>
+</body>
+</html>
